@@ -1,45 +1,92 @@
 # Innodata AI Hackathon — Track 1: Coding Task Factory
 
-Automated Harbor `0.25.x` feature-development task factory targeting **`pallets/click`** (`8.5.1`, commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`).
+**Team VINCERE** (Musa Gani, Kumail Ahmad)
 
-## Setup
+Automated **Harbor `0.25.x`** feature-development task factory targeting **`pallets/click`** (`8.5.1`, commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`).
 
-1. Activate the virtual environment and install the package:
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   pip install -e .
-   ```
-2. Ensure `repos/click` is installed in editable mode in the environment (or let `analyze` / `run` use it):
-   ```powershell
-   pip install -e repos/click
-   ```
-3. Copy `.env.example` to `.env` and set your LLM API key (e.g. `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY`).
-4. Start **Docker Desktop** if running Harbor container validation (`--docker`).
+---
 
-## Usage
+## Validation & Mutation Results
 
-### 1. Inspect Repository & Collect Baseline Tests
+All **5 distinct tasks** pass `harbor lint`, Harbor Docker `nop` (`0.0`), and Harbor Docker `oracle` (`1.0`) with **0** regression failures across **2,459** existing `click` tests:
+
+| Task ID | Variation Axis | Harbor Lint | NOP Reward | Oracle Reward | Mutation Kill Rate |
+|---|---|---|---|---|---|
+| `cli_runner_execution_metrics` | `testing_completion` | PASS | **0.0** | **1.0** | 0/0 |
+| `context_command_hooks` | `context_lifecycle` | PASS | **0.0** | **1.0** | **12/12 (100%)** |
+| `key_value_param_type` | `type_parsing` | PASS | **0.0** | **1.0** | **7/12 (58%)** |
+| `mutually_exclusive_options` | `parameter_rules` | PASS | **0.0** | **1.0** | **8/8 (100%)** |
+| `similar_command_suggestions` | `formatting_ux` | PASS | **0.0** | **1.0** | **4/4 (100%)** |
+
+---
+
+## Pipeline Architecture
+
+```
+pallets/click (8.5.1)
+   │
+   ▼
+[1. Repo Analyzer]         ──► AST inspection + 2,459 baseline pass_to_pass tests
+   │
+   ▼
+[2. 5-Axis Planner]        ──► 5 orthogonal feature specs (no upstream duplicates)
+   │
+   ▼
+[3. Self-Repair Synthesizer] ─► instruction.md + search/replace edits + pytest suite
+   │                            (auto-repairs against local nop & oracle pytest)
+   ▼
+[4. Harbor 0.25 Packager]  ──► instruction.md, task.toml, Dockerfile, solve.sh, tests/
+   │
+   ▼
+[5. Docker & Mutator]      ──► harbor lint + nop (0.0) + oracle (1.0) + mutation kill rate
+```
+
+---
+
+## Quickstart
+
+### Prerequisites
+- Python 3.11+
+- Git
+- Docker Desktop (running)
+- An LLM API key (`GEMINI_API_KEY`, `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY`)
+
+### 1. Setup
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e .
+git clone https://github.com/pallets/click.git repos/click
+git -C repos/click checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+pip install -e repos/click
+Copy-Item .env.example .env   # Add your API key in .env
+```
+
+### 2. Inspect Baseline Repository
 ```powershell
 python -m factory.cli analyze
 ```
 
-### 2. Run End-to-End Task Factory (5 Distinct Tasks)
+### 3. Generate & Validate 5 Tasks End-to-End
 ```powershell
-# Local verification + Harbor lint + Mutation testing:
-python -m factory.cli run --num-tasks 5 --mutate
-
-# With full Harbor Docker nop (0.0) & oracle (1.0) validation:
 python -m factory.cli run --num-tasks 5 --mutate --docker
 ```
 
-### 3. Validate a Single Harbor Task Package
+### 4. Re-Validate All Packaged Tasks
 ```powershell
-python -m factory.cli validate generated_tasks/<task_id> --docker --mutate
+python -m factory.cli validate-all --docker --mutate
 ```
 
-## Architecture
-- **5-Axis Variation Planner** (`factory/planner.py`): Generates 5 substantively different feature tasks across `parameter_rules`, `type_parsing`, `context_lifecycle`, `formatting_ux`, and `testing_completion`.
-- **Self-Repairing Synthesizer** (`factory/synthesizer.py`): Generates `instruction.md`, reference implementation, and `pytest` suite, then verifies locally (`nop` fails on base commit, `oracle` passes both new tests and full regression suite) with automatic repair retries.
-- **Harbor `0.25.x` Packager** (`factory/packager.py`): Emits `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solution.patch` + `solve.sh`, and `tests/` (`fail_to_pass.json`, `pass_to_pass.json`, `score_reward.py`, `test.sh`).
-- **Mutation Tester** (`factory/mutator.py`): Injects single-line faults into the reference patch to verify `fail_to_pass` tests catch broken implementations.
-- **Harbor Validator** (`factory/validator.py`): Runs `harbor lint`, `harbor run -a nop`, and `harbor run -a oracle`, exporting `reports/VALIDATION.md` and `reports/validation_report.json`.
+---
+
+## Repository Structure
+
+| Path | Purpose |
+|---|---|
+| `factory/` | Automated pipeline (`cli.py`, `analyzer.py`, `planner.py`, `synthesizer.py`, `packager.py`, `mutator.py`, `validator.py`) |
+| `generated_tasks/` | 5 Harbor `0.25.0` task packages (`instruction.md`, `task.toml`, `environment/`, `solution/`, `tests/`) |
+| `reports/VALIDATION.md` | Harbor Docker & mutation testing summary |
+| `reports/validation_report.json` | Machine-readable validation & mutation metrics |
+| `TECHNICAL_EXPLANATION.md` | Architecture decisions, model declarations, and engineering fixes |
+| `Team_VINCERE_Solution_Deck.pdf` | Solution presentation deck |
+| `tests/test_factory.py` | Factory packaging & `harbor lint` self-test |

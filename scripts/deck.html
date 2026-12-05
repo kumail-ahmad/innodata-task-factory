@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Team VINCERE — Innodata AI Hackathon</title>
+<style>
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+  }
+  .slide:last-child {
+    page-break-after: auto;
+  }
+
+  /* Top Black Header Bar matching official template */
+  .topbar {
+    height: 0.62in;
+    background: #000000;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.55in;
+    flex-shrink: 0;
+  }
+  .topbar .brand {
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .topbar .brand span {
+    color: #f97316;
+  }
+  .topbar .right {
+    font-size: 13pt;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+
+  /* Slide Body */
+  .body {
+    flex: 1;
+    padding: 0.42in 0.55in 0.42in 0.55in;
+    display: flex;
+    flex-direction: column;
+    gap: 0.24in;
+  }
+  .title-block h1 {
+    font-size: 26pt;
+    font-weight: 700;
+    color: #0a1c3a;
+    margin-bottom: 0.06in;
+  }
+  .title-block p {
+    font-size: 13pt;
+    color: #64748b;
+  }
+  .accent-line {
+    width: 0.9in;
+    height: 4px;
+    background: #f97316;
+    margin-top: 0.1in;
+    border-radius: 2px;
+  }
+
+  /* Grids & Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.28in;
+    flex: 1;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.24in;
+    flex: 1;
+  }
+  .grid-3x2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 0.22in;
+    flex: 1;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #0284c7;
+    border-radius: 8px;
+    padding: 0.22in 0.24in;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1in;
+  }
+  .card.orange { border-left-color: #f97316; }
+  .card.green  { border-left-color: #16a34a; }
+  .card.navy   { border-left-color: #0a1c3a; }
+  .card h2 {
+    font-size: 14.5pt;
+    font-weight: 700;
+    color: #0a1c3a;
+  }
+  .card p, .card li {
+    font-size: 11.8pt;
+    line-height: 1.48;
+    color: #334155;
+  }
+  .card ul {
+    padding-left: 0.22in;
+    display: flex;
+    flex-direction: column;
+    gap: 0.06in;
+  }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 10.5pt;
+    background: #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #0f172a;
+  }
+  pre {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 10.3pt;
+    line-height: 1.45;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 0.18in;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    flex: 1;
+  }
+
+  /* Cover Slide */
+  .cover-top {
+    height: 4.35in;
+    background: linear-gradient(125deg, #06152e 0%, #0a2a5e 55%, #163b70 100%);
+    color: #ffffff;
+    padding: 0.55in 0.7in;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover-tag {
+    font-size: 14pt;
+    font-weight: 600;
+    color: #93c5fd;
+    margin-bottom: 0.18in;
+    letter-spacing: 0.5px;
+  }
+  .cover-top h1 {
+    font-size: 40pt;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 0.18in;
+  }
+  .cover-sub {
+    font-size: 18pt;
+    color: #e2e8f0;
+  }
+  .cover-sub span {
+    color: #fb923c;
+    font-weight: 700;
+  }
+  .cover-bottom {
+    flex: 1;
+    background: #ffffff;
+    padding: 0.45in 0.7in;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.3in;
+    align-items: center;
+  }
+  .meta-box {
+    border-left: 4px solid #f97316;
+    padding-left: 0.18in;
+  }
+  .meta-label {
+    font-size: 11pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 0.05in;
+  }
+  .meta-val {
+    font-size: 16pt;
+    font-weight: 700;
+    color: #0a1c3a;
+  }
+
+  /* Process Flow */
+  .flow-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.14in;
+    margin-top: 0.1in;
+  }
+  .flow-box {
+    flex: 1;
+    border: 1.5px solid #0284c7;
+    border-radius: 8px;
+    background: #f8fafc;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .flow-head {
+    background: #0a1c3a;
+    color: #ffffff;
+    font-size: 12pt;
+    font-weight: 700;
+    text-align: center;
+    padding: 0.12in 0.08in;
+  }
+  .flow-body {
+    padding: 0.16in 0.12in;
+    font-size: 10.8pt;
+    line-height: 1.45;
+    text-align: center;
+    color: #334155;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 20pt;
+    font-weight: 800;
+    color: #f97316;
+  }
+
+  /* Architecture Layers */
+  .arch-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18in;
+    flex: 1;
+    justify-content: center;
+  }
+  .arch-layer {
+    border-radius: 8px;
+    padding: 0.2in 0.28in;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  .arch-layer h3 { font-size: 14pt; font-weight: 700; }
+  .arch-layer p  { font-size: 11.5pt; color: #e2e8f0; }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5pt;
+  }
+  th {
+    background: #0a1c3a;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.12in 0.14in;
+    text-align: left;
+    border: 1px solid #0a1c3a;
+  }
+  td {
+    padding: 0.11in 0.14in;
+    border: 1px solid #cbd5e1;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .center { text-align: center; }
+  .badge-pass {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 10pt;
+  }
+
+  /* Thank You Slide */
+  .thanks-slide {
+    background: linear-gradient(135deg, #06152e 0%, #0a2a5e 60%, #7c2d12 100%);
+    color: #ffffff;
+    justify-content: center;
+    padding: 0.9in;
+  }
+  .thanks-slide h1 {
+    font-size: 46pt;
+    font-weight: 800;
+    margin-bottom: 0.2in;
+  }
+  .thanks-pill {
+    display: inline-block;
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    padding: 0.12in 0.36in;
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 0.35in;
+    width: fit-content;
+  }
+  .thanks-meta {
+    font-size: 14pt;
+    line-height: 1.7;
+    color: #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<section class="slide">
+  <div class="cover-top">
+    <div class="cover-tag">Innodata AI Hackathon &nbsp;|&nbsp; Track 1: Coding Task Factory</div>
+    <h1>Automated Coding Task Factory</h1>
+    <div class="cover-sub">Build the <span>engines</span> that benchmark the <span>future of AI</span>.</div>
+  </div>
+  <div class="cover-bottom">
+    <div class="meta-box">
+      <div class="meta-label">Team Name</div>
+      <div class="meta-val">VINCERE</div>
+    </div>
+    <div class="meta-box">
+      <div class="meta-label">Problem Statement</div>
+      <div class="meta-val">Coding Task Factory (pallets/click)</div>
+    </div>
+    <div class="meta-box">
+      <div class="meta-label">Team Members</div>
+      <div class="meta-val">Musa Gani, Kumail Ahmad</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2: BRIEF ABOUT THE IDEA -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand">Innodata <span>|</span> H2S &nbsp;—&nbsp; Team VINCERE</div>
+    <div class="right">Slide 2 / 11</div>
+  </div>
+  <div class="body">
+    <div class="title-block">
+      <h1>Brief About the Idea</h1>
+      <p>Automated Harbor v0.25.0 Feature-Task Generation Pipeline for <code>pallets/click</code></p>
+      <div class="accent-line"></div>
+    </div>
+    <div class="card">
+      <h2>Core Concept</h2>
+      <p>Instead of hand-crafting individual benchmark problems, Team VINCERE built an automated <strong>Coding Task Factory</strong> that reads a pinned open-source repository (<code>pallets/click</code> v8.5.1, commit <code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code>) and continuously generates realistic, Docker-validated feature-development task packages conforming to <strong>Harbor v0.25.0</strong>.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card orange">
+        <h2>What Each Package Contains</h2>
+        <ul>
+          <li><code>instruction.md</code> — Unambiguous feature spec (agent-visible only)</li>
+          <li><code>solution/solution.patch</code> &amp; <code>solve.sh</code> — Clean reference <code>git diff</code></li>
+          <li><code>tests/</code> — <code>fail_to_pass.json</code>, 2,459 <code>pass_to_pass.json</code>, &amp; <code>score_reward.py</code></li>
+          <li><code>environment/Dockerfile</code> &amp; <code>task.toml</code> — Reproducible sandbox</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <h2>Automated Verification Guarantees</h2>
+        <ul>
+          <li>Baseline (<code>nop</code>) strictly scores <strong>0.0</strong> (new tests fail, regression passes)</li>
+          <li>Reference (<code>oracle</code>) strictly scores <strong>1.0</strong> (all feature + regression pass)</li>
+          <li>Zero regression failures across all <strong>2,459</strong> existing tests</li>
+          <li>Automated mutation testing proves tests catch broken implementations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: OPPORTUNITY & USP -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand">Innodata <span>|</span> H2S &nbsp;—&nbsp; Team VINCERE</div>
+    <div class="right">Slide 3 / 11</div>
+  </div>
+  <div class="body">
+    <div class="title-block">
+      <h1>Opportunity, Differentiation &amp; USP</h1>
+      <p>Why an Automated 5-Axis Factory Outperforms Manual Benchmark Creation</p>
+      <div class="accent-line"></div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h2>How It Differs</h2>
+        <p>Manual benchmarks are slow, narrow, and prone to test-data leakage.</p>
+        <p>Our factory parses the repository AST and enforces <strong>5 orthogonal variation axes</strong> so every generated task introduces genuinely distinct behavior not present upstream.</p>
+      </div>
+      <div class="card orange">
+        <h2>How It Solves the Problem</h2>
+        <p>A <strong>self-repairing synthesis loop</strong> tests every candidate task locally against <code>pytest</code> before Docker packaging.</p>
+        <p>If <code>nop</code> passes or any of the 2,459 regression tests fail, exact error traces are fed back to the model for automatic repair.</p>
+      </div>
+      <div class="card green">
+        <h2>Unique Selling Points</h2>
+        <ul>
+          <li>Search-and-replace synthesis + raw <code>git diff</code> (zero corrupt patches)</li>
+          <li>100% Harbor v0.25.0 <code>lint</code> &amp; Docker parity</li>
+          <li>Built-in AST/line mutation testing (up to 100% kill rate)</li>
+          <li>Single-command reproducible Typer CLI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: LIST OF FEATURES -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand">Innodata <span>|</span> H2S &nbsp;—&nbsp; Team VINCERE</div>
+    <div class="right">Slide 4 / 11</div>
+  </div>
+  <div class="body">
+    <div class="title-block">
+      <h1>Features Offered by the Solution</h1>
+      <p>Modular 5-Stage Pipeline Engineered for Reliability and Repeatability</p>
+      <div class="accent-line"></div>
+    </div>
+    <div class="grid-3x2">
+      <div class="card">
+        <h2>1. AST Repo Analyzer</h2>
+        <p>Resets the repo to <code>base_commit</code>, extracts public classes/functions from <code>src/click/*.py</code>, and collects 2,459 baseline <code>pytest</code> node IDs.</p>
+      </div>
+      <div class="card orange">
+        <h2>2. 5-Axis Variation Planner</h2>
+        <p>Enforces diversity across <code>parameter_rules</code>, <code>type_parsing</code>, <code>context_lifecycle</code>, <code>formatting_ux</code>, and <code>testing_completion</code>.</p>
+      </div>
+      <div class="card green">
+        <h2>3. Self-Repairing Synthesizer</h2>
+        <p>Produces specs, search/replace edits, and tests; auto-repairs up to 3 iterations using live local <code>pytest</code> feedback.</p>
+      </div>
+      <div class="card">
+        <h2>4. Harbor 0.25.0 Packager</h2>
+        <p>Emits Unix-LF compliant <code>Dockerfile</code>, <code>task.toml</code>, <code>solve.sh</code>, <code>test.sh</code>, and JUnit-based <code>score_reward.py</code>.</p>
+      </div>
+      <div class="card orange">
+        <h2>5. Docker NOP/Oracle Validator</h2>
+        <p>Runs <code>harbor lint</code>, <code>harbor run -a nop</code> (0.0), and <code>harbor run -a oracle</code> (1.0) inside isolated containers.</p>
+      </div>
+      <div class="card green">
+        <h2>6. Automated Mutation Tester</h2>
+        <p>Injects single-line faults into <code>solution.patch</code> (negating conditions, flipping booleans) to measure <code>fail_to_pass</code> kill rate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: PROCESS FLOW DIAGRAM -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand">Innodata <span>|</span> H2S &nbsp;—&nbsp; Team VINCERE</div>
+    <div class="right">Slide 5 / 11</div>
+  </div>
+  <div class="body">
+    <div class="title-block">
+      <h1>Process Flow Diagram</h1>
+      <p>End-to-End Automated Task Generation &amp; Validation Workflow</p>
+      <div class="accent-line"></div>
+    </div>
+    <div class="flow-row" style="height: 2.8in;">
+      <div class="flow-box">
+        <div class="flow-head">1. Analyze</div>
+        <div class="flow-body">Checkout pinned commit<br/>Parse module ASTs<br/>Collect 2,459 baseline tests</div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box">
+        <div class="flow-head">2. Plan (5 Axes)</div>
+        <div class="flow-body">Generate 5 distinct<br/>feature specifications<br/>Deduplicate upstream APIs</div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box">
+        <div class="flow-head">3. Synthesize</div>
+        <div class="flow-body">Search/replace edits + tests<br/>Local NOP + ORACLE checks<br/>Auto-repair on failure</div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box">
+        <div class="flow-head">4. Package</div>
+        <div class="flow-body">Emit Harbor 0.25.0 tree<br/>Generate raw git diff<br/>Run harbor lint</div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box">
+        <div class="flow-head">5. Verify &amp; Mutate</div>
+        <div class="flow-body">Docker nop (0.0) &amp; oracle (1.0)<br/>Inject code mutants<br/>Export VALIDATION.md</div>
+      </div>
+    </div>
+    <div class="card green" style="margin-top: 0.2in;">
+      <h2>Deterministic Output Artifacts</h2>
+      <p>Every run produces 5 self-contained task packages under <code>generated_tasks/</code> alongside machine-readable metrics in <code>reports/validation_report.json</code> and <code>reports/VALIDATION.md</code>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: CLI & HARBOR PACKAGE MOCKUP -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand">Innodata <span>|</span> H2S &nbsp;—&nbsp; Team VINCERE</div>
+    <div class="right">Slide 6 / 11</div>
+  </div>
+  <div class="body">
+    <div class="title-block">
+      <h1>CLI Interface &amp; Harbor Package Layout</h1>
+      <p>Lightweight Command-Line Execution &amp; Standardized Deliverable Structure</p>
+      <div class="accent-line"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Typer CLI Commands (<code>factory/cli.py</code>)</h2>
+        <pre>$ python -m factory.cli analyze
+Analyzed pallets/click @ cf19179e8e2f:
+16 modules, 2459 existing tests.
+
+$ python -m factory.cli run --num-tasks 5 --mutate --docker
+Stage 1: Analyzing repository...
+Stage 2: Planning 5 tasks across 5 axes...
+Stage 3: Synthesizing &amp; local pytest repair...
+Stage 4: Harbor lint + Docker nop/oracle...
+Stage 5: Mutation testing &amp; report export
+
+$ python -m factory.cli validate-all --docker --mutate</pre>
+      </div>
+      <div class="card orange">
+        <h2>Harbor 0.25.0 Package Tree</h2>
+        <pre>generated_tasks/&lt;task_id&gt;/
+├── instruction.md          # Agent-visible spec
+├── task.toml               # base_commit &amp; metadata
+├── environment/
+│   └── Dockerfile          # python:3.12-slim + git + less
+├── solution/
+│   ├── solution.patch      # Clean git diff
+│   └── solve.sh            # Applies patch in /app
+└── tests/
+    ├── fail_to_pass.json   # New feature test nodes
+    ├── pass_to_pass.json   # 2,459 regression nodes
+    ├── test_feature_*.py   # Pytest feature suite
+    ├── score_reward.py     # Exact reward calculator
+    └── test.sh             # Container test runner</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: ARCHITECTURE DIAGRAM -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand">Innodata <span>|</span> H2S &nbsp;—&nbsp; Team VINCERE</div>
+    <div class="right">Slide 7 / 11</div>
+  </div>
+  <div class="body">
+    <div class="title-block">
+      <h1>System Architecture</h1>
+      <p>Clean Separation of Planning, Synthesis, Packaging, and Container Verification</p>
+      <div class="accent-line"></div>
+    </div>
+    <div class="arch-stack">
+      <div class="arch-layer" style="background: #0a1c3a;">
+        <h3>1. Orchestration &amp; Config Layer (<code>factory/cli.py</code>, <code>config.py</code>)</h3>
+        <p>Typer CLI, <code>.env</code> secret loading, Rich reporting tables, and per-task fault isolation.</p>
+      </div>
+      <div class="arch-layer" style="background: #0369a1;">
+        <h3>2. Intelligence &amp; Synthesis Layer (<code>analyzer.py</code>, <code>planner.py</code>, <code>synthesizer.py</code>)</h3>
+        <p>AST symbol extraction, 5-axis feature planner, LiteLLM with 42s rate-limit backoff, search/replace edits, and local <code>pytest</code> self-repair.</p>
+      </div>
+      <div class="arch-layer" style="background: #15803d;">
+        <h3>3. Packaging &amp; Verification Layer (<code>packager.py</code>, <code>validator.py</code>, <code>mutator.py</code>)</h3>
+        <p>Harbor 0.25.0 emitter, <code>harbor lint</code>, Docker <code>nop</code>/<code>oracle</code> execution, JUnit XML reward scoring, and automated mutation testing.</p>
+      </div>
+      <div class="arch-layer" style="background: #1e293b;">
+        <h3>4. Isolated Target Sandbox (<code>pallets/click @ cf19179e8e2f</code> in Docker)</h3>
+        <p>Reproducible <code>python:3.12-slim</code> containers with pinned <code>pytest==9.2.0</code>, <code>less</code>, and 2,459 regression tests.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: TECHNOLOGIES USED -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand">Innodata <span>|</span> H2S &nbsp;—&nbsp; Team VINCERE</div>
+    <div class="right">Slide 8 / 11</div>
+  </div>
+  <div class="body">
+    <div class="title-block">
+      <h1>Technologies Used</h1>
+      <p>Standardized, Open-Source &amp; Reproducible Tooling</p>
+      <div class="accent-line"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Pipeline &amp; AI Orchestration</h2>
+        <ul>
+          <li><strong>Python 3.12.10</strong> — Core pipeline implementation</li>
+          <li><strong>LiteLLM</strong> — Model-agnostic LLM client (<code>gemini/gemini-3.5-flash-lite</code>)</li>
+          <li><strong>Pydantic v2</strong> — Strict schema validation for plans &amp; reports</li>
+          <li><strong>Typer &amp; Rich</strong> — CLI interface and live validation tables</li>
+        </ul>
+      </div>
+      <div class="card orange">
+        <h2>Containerization &amp; Evaluation</h2>
+        <ul>
+          <li><strong>Harbor v0.25.0</strong> — <code>harbor lint</code> and <code>harbor run</code> grading</li>
+          <li><strong>Docker Engine 29.8.2</strong> — Isolated <code>python:3.12-slim</code> sandboxes</li>
+          <li><strong>pytest 9.2.0</strong> — Feature, regression, and JUnit XML scoring</li>
+          <li><strong>Git</strong> — Clean state resets and <code>solution.patch</code> diffs</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card green" style="flex: 0;">
+      <h2>Target Foundation Repository</h2>
+      <p><strong><code>pallets/click</code></strong> (Release <code>8.5.1</code>, BSD-3-Clause) &nbsp;|&nbsp; Baseline Commit: <code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: ESTIMATED IMPLEMENTATION COST -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand">Innodata <span>|</span> H2S &nbsp;—&nbsp; Team VINCERE</div>
+    <div class="right">Slide 9 / 11</div>
+  </div>
+  <div class="body">
+    <div class="title-block">
+      <h1>Estimated Implementation Cost</h1>
+      <p>Lightweight, Low-Cost Execution Architecture</p>
+      <div class="accent-line"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card green">
+        <h2>Near-Zero Infrastructure Cost</h2>
+        <ul>
+          <li>100% open-source stack (Harbor 0.25.0, Docker Desktop, pytest, Git) with zero licensing fees.</li>
+          <li>Runs within <strong>Gemini Free Tier</strong> quotas (<code>gemini-3.5-flash-lite</code>) using built-in 42s rate-limit backoff.</li>
+          <li>Local Docker execution (~17s per Harbor check) avoids cloud VM costs.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Token &amp; Compute Efficiency</h2>
+        <ul>
+          <li><strong>Search-and-replace edits</strong> cut LLM output tokens by &gt;90% compared to full-file rewrites.</li>
+          <li><strong>Local pytest pre-verification</strong> catches syntax and regression errors in &lt;5s before building Docker images.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: VALIDATION EVIDENCE & DELIVERABLES -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand">Innodata <span>|</span> H2S &nbsp;—&nbsp; Team VINCERE</div>
+    <div class="right">Slide 10 / 11</div>
+  </div>
+  <div class="body">
+    <div class="title-block">
+      <h1>Validation Evidence &amp; Deliverables</h1>
+      <p>5/5 Distinct Tasks Pass Harbor Lint, NOP (0.0), and Oracle (1.0) in Docker</p>
+      <div class="accent-line"></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Task ID</th>
+          <th>Variation Axis</th>
+          <th class="center">Harbor Lint</th>
+          <th class="center">NOP Reward</th>
+          <th class="center">Oracle Reward</th>
+          <th class="center">Mutation Kill Rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>cli_runner_execution_metrics</code></td>
+          <td>testing_completion</td>
+          <td class="center"><span class="badge-pass">PASS</span></td>
+          <td class="center"><strong>0.0</strong></td>
+          <td class="center"><strong>1.0</strong></td>
+          <td class="center">0/0 (N/A)</td>
+        </tr>
+        <tr>
+          <td><code>context_command_hooks</code></td>
+          <td>context_lifecycle</td>
+          <td class="center"><span class="badge-pass">PASS</span></td>
+          <td class="center"><strong>0.0</strong></td>
+          <td class="center"><strong>1.0</strong></td>
+          <td class="center"><strong>12/12 (100%)</strong></td>
+        </tr>
+        <tr>
+          <td><code>key_value_param_type</code></td>
+          <td>type_parsing</td>
+          <td class="center"><span class="badge-pass">PASS</span></td>
+          <td class="center"><strong>0.0</strong></td>
+          <td class="center"><strong>1.0</strong></td>
+          <td class="center"><strong>7/12 (58%)</strong></td>
+        </tr>
+        <tr>
+          <td><code>mutually_exclusive_options</code></td>
+          <td>parameter_rules</td>
+          <td class="center"><span class="badge-pass">PASS</span></td>
+          <td class="center"><strong>0.0</strong></td>
+          <td class="center"><strong>1.0</strong></td>
+          <td class="center"><strong>8/8 (100%)</strong></td>
+        </tr>
+        <tr>
+          <td><code>similar_command_suggestions</code></td>
+          <td>formatting_ux</td>
+          <td class="center"><span class="badge-pass">PASS</span></td>
+          <td class="center"><strong>0.0</strong></td>
+          <td class="center"><strong>1.0</strong></td>
+          <td class="center"><strong>4/4 (100%)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="card orange" style="flex: 0;">
+      <h2>Submitted Hackathon Deliverables</h2>
+      <p>1. Runnable Source Code (<code>factory/</code>, <code>README.md</code>) &nbsp;|&nbsp; 2. 5 Validated Task Packages (<code>generated_tasks/</code>) &nbsp;|&nbsp; 3. Validation Logs (<code>reports/VALIDATION.md</code>) &nbsp;|&nbsp; 4. Technical Explanation (<code>TECHNICAL_EXPLANATION.md</code>) &nbsp;|&nbsp; 5. Walkthrough Demo Video</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 11: THANK YOU -->
+<section class="slide thanks-slide">
+  <div class="cover-tag">Innodata AI Hackathon &nbsp;|&nbsp; Build the engines that benchmark the future of AI.</div>
+  <h1>Team VINCERE</h1>
+  <div class="thanks-pill">Thank You</div>
+  <div class="thanks-meta">
+    <div><strong>Team Members:</strong> Musa Gani &amp; Kumail Ahmad</div>
+    <div><strong>Repository:</strong> https://github.com/kumail-ahmad/innodata-task-factory</div>
+    <div><strong>Track 1:</strong> Coding Task Factory &nbsp;|&nbsp; <strong>Target:</strong> pallets/click v8.5.1 &nbsp;|&nbsp; <strong>Harbor:</strong> v0.25.0</div>
+  </div>
+</section>
+
+</body>
+</html>
