@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "innodata-task-factory"
+version = "0.1.0"
+description = "Automated Harbor 0.25.x Coding Task Factory for Innodata AI Hackathon Track 1"
+requires-python = ">=3.11"
+dependencies = [
+    "harbor==0.25.*",
+    "litellm>=1.92.0",
+    "pydantic>=2.10.0",
+    "typer>=0.16.0",
+    "rich>=14.0.0",
+    "python-dotenv>=1.0.0",
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["factory*"]

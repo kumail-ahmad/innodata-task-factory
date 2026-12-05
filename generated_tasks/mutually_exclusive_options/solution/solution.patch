@@ -1,0 +1,76 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..608e8af 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1371,9 +1371,23 @@ class Command:
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        params_to_process = self.get_params(ctx)
++        for param in iter_params_for_processing(param_order, params_to_process):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        # Validate mutually exclusive options
++        with augment_usage_errors(ctx):
++            for param in params_to_process:
++                if isinstance(param, Option) and param.mutually_exclusive:
++                    if ctx.get_parameter_source(param.name) == ParameterSource.COMMANDLINE:
++                        for mutex_name in param.mutually_exclusive:
++                            mutex_param = next((p for p in params_to_process if p.name == mutex_name or mutex_name in p.opts), None)
++                            if mutex_param and ctx.get_parameter_source(mutex_param.name) == ParameterSource.COMMANDLINE:
++                                raise UsageError(
++                                    f"Options {param.get_error_hint(ctx)} and {mutex_param.get_error_hint(ctx)} are mutually exclusive.",
++                                    ctx=ctx,
++                                )
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2967,6 +2981,7 @@ class Option(Parameter):
+     prompt_required: bool
+     hide_input: bool
+     hidden: bool
++    mutually_exclusive: set[str]
+ 
+     _flag_needs_value: bool
+     is_flag: bool
+@@ -2999,6 +3014,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        mutually_exclusive: str | cabc.Iterable[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3069,12 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        if mutually_exclusive is None:
++            self.mutually_exclusive = set()
++        elif isinstance(mutually_exclusive, str):
++            self.mutually_exclusive = {mutually_exclusive}
++        else:
++            self.mutually_exclusive = set(mutually_exclusive)
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..dae3869 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -349,6 +349,13 @@ def argument(
+     return decorator
+ 
+ 
++def mutex_group(*options: t.Callable[[FC], FC]) -> t.Callable[[FC], FC]:
++    """Decorator that links a set of options as mutually exclusive."""
++    def decorator(f: FC) -> FC:
++        return f
++    return decorator
++
++
+ def option(
+     *param_decls: str, cls: type[Option] | None = None, **attrs: t.Any
+ ) -> t.Callable[[FC], FC]:

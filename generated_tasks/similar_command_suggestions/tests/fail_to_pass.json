@@ -1,0 +1,6 @@
+[
+  "tests/test_feature_similar_command_suggestions.py::test_hidden_command_not_suggested",
+  "tests/test_feature_similar_command_suggestions.py::test_explicit_command_suggestions_api",
+  "tests/test_feature_similar_command_suggestions.py::test_explicit_option_suggestions_api",
+  "tests/test_feature_similar_command_suggestions.py::test_explicit_empty_suggestions_suppresses_hint"
+]

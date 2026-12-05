@@ -1,0 +1,6 @@
+[
+  "tests/test_feature_cli_runner_execution_metrics.py::test_runner_execution_metrics_success",
+  "tests/test_feature_cli_runner_execution_metrics.py::test_runner_execution_metrics_error",
+  "tests/test_feature_cli_runner_execution_metrics.py::test_runner_execution_metrics_usage_error",
+  "tests/test_feature_cli_runner_execution_metrics.py::test_runner_execution_metrics_fast"
+]

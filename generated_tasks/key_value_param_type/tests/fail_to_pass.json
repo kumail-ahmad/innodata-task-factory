@@ -1,0 +1,7 @@
+[
+  "tests/test_feature_key_value_param_type.py::test_key_value_basic",
+  "tests/test_feature_key_value_param_type.py::test_key_value_type_coercion",
+  "tests/test_feature_key_value_param_type.py::test_key_value_extra_separator_in_value",
+  "tests/test_feature_key_value_param_type.py::test_key_value_malformed_input",
+  "tests/test_feature_key_value_param_type.py::test_key_value_click_integration"
+]

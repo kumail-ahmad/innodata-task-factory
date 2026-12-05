@@ -1,0 +1,6 @@
+[
+  "tests/test_feature_context_command_hooks.py::test_basic_pre_post_hooks",
+  "tests/test_feature_context_command_hooks.py::test_context_imperative_hooks",
+  "tests/test_feature_context_command_hooks.py::test_pre_invoke_abort_bypass",
+  "tests/test_feature_context_command_hooks.py::test_group_hook_propagation"
+]

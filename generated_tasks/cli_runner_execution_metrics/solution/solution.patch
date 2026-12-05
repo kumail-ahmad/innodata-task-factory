@@ -1,0 +1,82 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..8f8585c 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -228,6 +228,9 @@ def make_input_stream(
+     return io.BytesIO(input)
+ 
+ 
++import time
++
++
+ class Result:
+     """Holds the captured result of an invoked CLI script.
+ 
+@@ -241,6 +244,9 @@ class Result:
+     :param exception: The exception that happened if one did.
+     :param exc_info: Exception information (exception type, exception instance,
+         traceback type).
++    :param start_time: The start timestamp of execution.
++    :param end_time: The end timestamp of execution.
++    :param duration: The execution duration in seconds.
+ 
+     .. versionchanged:: 8.2
+         ``stderr_bytes`` no longer optional, ``output_bytes`` introduced and
+@@ -258,6 +264,9 @@ class Result:
+     exit_code: int
+     exception: BaseException | None
+     exc_info: ExceptionInfo | None
++    start_time: float
++    end_time: float
++    duration: float
+ 
+     def __init__(
+         self,
+@@ -269,6 +278,9 @@ class Result:
+         exit_code: int,
+         exception: BaseException | None,
+         exc_info: ExceptionInfo | None = None,
++        start_time: float = 0.0,
++        end_time: float = 0.0,
++        duration: float = 0.0,
+     ) -> None:
+         self.runner = runner
+         self.stdout_bytes = stdout_bytes
+@@ -278,6 +290,9 @@ class Result:
+         self.exit_code = exit_code
+         self.exception = exception
+         self.exc_info = exc_info
++        self.start_time = start_time
++        self.end_time = end_time
++        self.duration = duration
+ 
+     @property
+     def output(self) -> str:
+@@ -662,6 +677,7 @@ class CliRunner:
+             except OSError:
+                 cap_out = cap_err = None
+ 
++        start_time = time.perf_counter()
+         with self.isolation(input=input, env=env, color=color) as outstreams:
+             # Point the captured streams' fileno() at the saved (original)
+             # fd so that C-level consumers like faulthandler keep working
+@@ -726,6 +742,9 @@ class CliRunner:
+                 stderr = outstreams[1].getvalue()
+                 output = outstreams[2].getvalue()
+ 
++        end_time = time.perf_counter()
++        duration = end_time - start_time
++
+         return Result(
+             runner=self,
+             stdout_bytes=stdout,
+@@ -735,6 +754,9 @@ class CliRunner:
+             exit_code=exit_code,
+             exception=exception,
+             exc_info=exc_info,  # type: ignore
++            start_time=start_time,
++            end_time=end_time,
++            duration=duration,
+         )
+ 
+     @contextlib.contextmanager

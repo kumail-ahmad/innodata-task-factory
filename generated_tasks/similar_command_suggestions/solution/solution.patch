@@ -1,0 +1,60 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..3bab78d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2108,7 +2108,12 @@ class Group(Command):
+         if cmd is None and not ctx.resilient_parsing:
+             if _split_opt(cmd_name)[0]:
+                 self.parse_args(ctx, args)
+-            raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
++            visible_commands = [
++                name
++                for name in self.list_commands(ctx)
++                if not (c := self.get_command(ctx, name)) or not c.hidden
++            ]
++            raise NoSuchCommand(cmd_name, possibilities=visible_commands, ctx=ctx)
+         return cmd_name if cmd else None, cmd, args[1:]
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..0bc92ca 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -244,6 +244,7 @@ class NoSuchOption(UsageError):
+         message: str | None = None,
+         possibilities: cabc.Iterable[str] | None = None,
+         ctx: Context | None = None,
++        suggestions: cabc.Iterable[str] | None = None,
+     ) -> None:
+         if message is None:
+             message = _("No such option {name!r}.").format(name=option_name)
+@@ -251,7 +252,9 @@ class NoSuchOption(UsageError):
+         super().__init__(message, ctx)
+         self.option_name = option_name
+ 
+-        if possibilities:
++        if suggestions is not None:
++            possibilities_ = list(suggestions)
++        elif possibilities:
+             from difflib import get_close_matches
+ 
+             possibilities_ = get_close_matches(option_name, possibilities)
+@@ -280,6 +283,7 @@ class NoSuchCommand(UsageError):
+         message: str | None = None,
+         possibilities: cabc.Iterable[str] | None = None,
+         ctx: Context | None = None,
++        suggestions: cabc.Iterable[str] | None = None,
+     ) -> None:
+         if message is None:
+             message = _("No such command {name!r}.").format(name=command_name)
+@@ -287,7 +291,9 @@ class NoSuchCommand(UsageError):
+         super().__init__(message, ctx)
+         self.command_name = command_name
+ 
+-        if possibilities:
++        if suggestions is not None:
++            possibilities_ = list(suggestions)
++        elif possibilities:
+             from difflib import get_close_matches
+ 
+             possibilities_ = get_close_matches(command_name, possibilities)

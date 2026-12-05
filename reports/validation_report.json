@@ -1,0 +1,297 @@
+[
+  {
+    "task_id": "cli_runner_execution_metrics",
+    "lint_passed": true,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "mutation": {
+      "task_id": "cli_runner_execution_metrics",
+      "total_mutants": 0,
+      "killed_mutants": 0,
+      "survived_mutants": 0,
+      "kill_rate": 0.0,
+      "details": []
+    },
+    "notes": []
+  },
+  {
+    "task_id": "context_command_hooks",
+    "lint_passed": true,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "mutation": {
+      "task_id": "context_command_hooks",
+      "total_mutants": 12,
+      "killed_mutants": 12,
+      "survived_mutants": 0,
+      "kill_rate": 1.0,
+      "details": [
+        {
+          "file": "src/click/core.py",
+          "line": "1441",
+          "rule": "is_not_none_to_is",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1442",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1450",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1456",
+          "rule": "is_not_none_to_is",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1457",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1465",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1474",
+          "rule": "is_not_none_to_is",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1474",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1478",
+          "rule": "is_not_none_to_is",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1478",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "2735",
+          "rule": "is_not_none_to_is",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "2735",
+          "rule": "negate_if",
+          "status": "KILLED"
+        }
+      ]
+    },
+    "notes": []
+  },
+  {
+    "task_id": "key_value_param_type",
+    "lint_passed": true,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "mutation": {
+      "task_id": "key_value_param_type",
+      "total_mutants": 12,
+      "killed_mutants": 7,
+      "survived_mutants": 5,
+      "kill_rate": 0.5833,
+      "details": [
+        {
+          "file": "src/click/types.py",
+          "line": "1281",
+          "rule": "is_not_none_to_is",
+          "status": "SURVIVED"
+        },
+        {
+          "file": "src/click/types.py",
+          "line": "1282",
+          "rule": "is_not_none_to_is",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/types.py",
+          "line": "1296",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/types.py",
+          "line": "1299",
+          "rule": "is_not_none_to_is",
+          "status": "SURVIVED"
+        },
+        {
+          "file": "src/click/types.py",
+          "line": "1299",
+          "rule": "negate_if",
+          "status": "SURVIVED"
+        },
+        {
+          "file": "src/click/types.py",
+          "line": "1301",
+          "rule": "is_not_none_to_is",
+          "status": "SURVIVED"
+        },
+        {
+          "file": "src/click/types.py",
+          "line": "1301",
+          "rule": "negate_if",
+          "status": "SURVIVED"
+        },
+        {
+          "file": "src/click/types.py",
+          "line": "1306",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/types.py",
+          "line": "1309",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/types.py",
+          "line": "1314",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/types.py",
+          "line": "1318",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/types.py",
+          "line": "1323",
+          "rule": "negate_if",
+          "status": "KILLED"
+        }
+      ]
+    },
+    "notes": []
+  },
+  {
+    "task_id": "mutually_exclusive_options",
+    "lint_passed": true,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "mutation": {
+      "task_id": "mutually_exclusive_options",
+      "total_mutants": 8,
+      "killed_mutants": 8,
+      "survived_mutants": 0,
+      "kill_rate": 1.0,
+      "details": [
+        {
+          "file": "src/click/core.py",
+          "line": "1381",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1382",
+          "rule": "eq_to_neq",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1382",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1384",
+          "rule": "eq_to_neq",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1385",
+          "rule": "eq_to_neq",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "1385",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "3072",
+          "rule": "is_none_to_is_not",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/core.py",
+          "line": "3072",
+          "rule": "negate_if",
+          "status": "KILLED"
+        }
+      ]
+    },
+    "notes": []
+  },
+  {
+    "task_id": "similar_command_suggestions",
+    "lint_passed": true,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "mutation": {
+      "task_id": "similar_command_suggestions",
+      "total_mutants": 4,
+      "killed_mutants": 4,
+      "survived_mutants": 0,
+      "kill_rate": 1.0,
+      "details": [
+        {
+          "file": "src/click/exceptions.py",
+          "line": "255",
+          "rule": "is_not_none_to_is",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/exceptions.py",
+          "line": "255",
+          "rule": "negate_if",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/exceptions.py",
+          "line": "294",
+          "rule": "is_not_none_to_is",
+          "status": "KILLED"
+        },
+        {
+          "file": "src/click/exceptions.py",
+          "line": "294",
+          "rule": "negate_if",
+          "status": "KILLED"
+        }
+      ]
+    },
+    "notes": []
+  }
+]

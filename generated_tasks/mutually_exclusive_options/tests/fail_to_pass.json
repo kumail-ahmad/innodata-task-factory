@@ -1,0 +1,6 @@
+[
+  "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_options_none_provided",
+  "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_options_both_provided",
+  "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_options_single_provided",
+  "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_with_defaults"
+]

@@ -1,0 +1,105 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..702da98 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import KeyValue as KeyValue
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..65b18c3 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1251,6 +1251,88 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         return [CompletionItem(incomplete, type=type)]
+ 
+ 
++class KeyValueInfoDict(ParamTypeInfoDict):
++    key_type: ParamTypeInfoDict | None
++    value_type: ParamTypeInfoDict | None
++    separator: str
++
++
++class KeyValue(ParamType[dict[t.Any, t.Any], str | cabc.Mapping[t.Any, t.Any]]):
++    """The KeyValue type parses 'key=value' or custom separated strings into
++    Python dictionaries, with optional type coercion for both keys and values.
++
++    :param key_type: Type or ParamType to coerce keys into.
++    :param value_type: Type or ParamType to coerce values into.
++    :param separator: The separator between key and value. Defaults to ``'='``.
++    """
++
++    name = "key-value"
++
++    key_type: ParamType[t.Any] | None
++    value_type: ParamType[t.Any] | None
++    separator: str
++
++    def __init__(
++        self,
++        key_type: type[t.Any] | ParamType[t.Any] | None = None,
++        value_type: type[t.Any] | ParamType[t.Any] | None = None,
++        separator: str = "=",
++    ) -> None:
++        self.key_type = convert_type(key_type) if key_type is not None else None
++        self.value_type = convert_type(value_type) if value_type is not None else None
++        self.separator = separator
++
++    def to_info_dict(self) -> KeyValueInfoDict:
++        return {
++            "key_type": self.key_type.to_info_dict() if self.key_type else None,
++            "value_type": self.value_type.to_info_dict() if self.value_type else None,
++            "separator": self.separator,
++            **super().to_info_dict(),
++        }
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> dict[t.Any, t.Any]:
++        if isinstance(value, cabc.Mapping):
++            res: dict[t.Any, t.Any] = {}
++            for k, v in value.items():
++                if self.key_type is not None:
++                    k = self.key_type(k, param, ctx)
++                if self.value_type is not None:
++                    v = self.value_type(v, param, ctx)
++                res[k] = v
++            return res
++
++        if not isinstance(value, str):
++            return super().convert(value, param, ctx)
++
++        if not value.strip():
++            self.fail("Key-value string cannot be empty.", param, ctx)
++
++        res = {}
++        pairs = [p for p in value.split(",") if p.strip()]
++        if not pairs:
++            self.fail(f"Invalid key-value format {value!r}.", param, ctx)
++
++        for pair in pairs:
++            if self.separator not in pair:
++                self.fail(f"Key-value pair {pair!r} is missing separator {self.separator!r}.", param, ctx)
++            
++            k, _, v = pair.partition(self.separator)
++            k = k.strip()
++            if not k:
++                self.fail(f"Key in pair {pair!r} cannot be empty.", param, ctx)
++
++            if self.key_type is not None:
++                k = self.key_type(k, param, ctx)
++            if self.value_type is not None:
++                v = self.value_type(v, param, ctx)
++
++            res[k] = v
++
++        return res
++
++
+ class TupleInfoDict(ParamTypeInfoDict):
+     types: cabc.Sequence[ParamTypeInfoDict]
+ 
